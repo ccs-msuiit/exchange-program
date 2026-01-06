@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>International Student Exchange Program - MSU-IIT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0047AB;
+            --secondary: #FF6B35;
+            --accent: #00B4D8;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --gold: #FFD700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #0047AB 0%, #00254d 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .flyer-container {
+            max-width: 1200px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, #003080 100%);
+            padding: 60px 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.5;
+            }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .flag-icon {
+            display: inline-block;
+            font-size: 40px;
+            margin-bottom: 15px;
+            animation: wave 2s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
+        }
+
+        .title {
+            font-family: 'Syne', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 15px;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .university-name {
+            font-size: 18px;
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .college-name {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+        }
+
+        .content {
+            padding: 50px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            animation: slideUp 0.6s ease-out backwards;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.2s; }
+        .section:nth-child(2) { animation-delay: 0.3s; }
+        .section:nth-child(3) { animation-delay: 0.4s; }
+        .section:nth-child(4) { animation-delay: 0.5s; }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            color: var(--dark);
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #FFF5E6 0%, #FFE8CC 100%);
+            border-left: 4px solid var(--secondary);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+
+        .highlight-box h3 {
+            font-family: 'Syne', sans-serif;
+            color: var(--secondary);
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .benefit-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .benefit-list li {
+            padding: 12px 0 12px 30px;
+            position: relative;
+            font-size: 16px;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .benefit-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .requirements-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .requirements-list li {
+            padding: 15px 15px 15px 35px;
+            background: white;
+            border-radius: 8px;
+            position: relative;
+            font-size: 14px;
+            color: var(--dark);
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .requirements-list li:hover {
+            border-color: var(--accent);
+            transform: scale(1.02);
+        }
+
+        .requirements-list li::before {
+            content: '📄';
+            position: absolute;
+            left: 10px;
+            font-size: 16px;
+        }
+
+        .tracks {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .track {
+            flex: 1;
+            min-width: 250px;
+            background: linear-gradient(135deg, var(--primary) 0%, #003080 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .track::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .track h4 {
+            font-family: 'Syne', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .track-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        thead {
+            background: linear-gradient(135deg, var(--primary) 0%, #003080 100%);
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+            color: var(--dark);
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .course-category {
+            background: linear-gradient(135deg, #E8F4F8 0%, #D1E9F0 100%);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 4px solid var(--accent);
+        }
+
+        .course-category h3 {
+            font-family: 'Syne', sans-serif;
+            color: var(--primary);
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 50px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-icon {
+            font-size: 20px;
+        }
+
+        .download-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--secondary) 0%, #ff4500 100%);
+            color: white;
+            padding: 18px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            animation: pulse-button 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-button {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 15px 40px rgba(255, 107, 53, 0.6);
+            }
+        }
+
+        .download-button:hover {
+            transform: scale(1.08) translateY(-2px);
+            box-shadow: 0 15px 45px rgba(255, 107, 53, 0.7);
+            animation: none;
+        }
+
+        .download-icon {
+            font-size: 24px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .flyer-container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+
+            .download-button {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 32px;
+            }
+            
+            .subtitle {
+                font-size: 18px;
+            }
+            
+            .header, .content, .footer {
+                padding: 30px 25px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tracks {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="flyer-container">
+        <div class="header">
+            <div class="header-content">
+                <div class="flag-icon">🌍</div>
+                <h1 class="title">International Student<br>Exchange Program</h1>
+                <div class="subtitle">Fact Sheet for Students & Partner Universities</div>
+                <div class="university-name">Mindanao State University – Iligan Institute of Technology</div>
+                <div class="college-name">College of Computer Studies</div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2 class="section-title">General Information</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-label">University</div>
+                        <div class="info-value">Mindanao State University – Iligan Institute of Technology</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">College</div>
+                        <div class="info-value">College of Computer Studies</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Location</div>
+                        <div class="info-value">A. Bonifacio Avenue, Tibanga, Iligan City, Lanao del Norte, Philippines 9200</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Exchange Duration</div>
+                        <div class="info-value">One (1) or Two (2) Semesters</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Application Information</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-label">Application Deadline</div>
+                        <div class="info-value">
+                            <strong>First Semester (August–December):</strong> End of July<br>
+                            <strong>Second Semester (January–May):</strong> End of December
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Maximum Applicants</div>
+                        <div class="info-value">No limit (subject to further consultation)</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Eligible Students</div>
+                        <div class="info-value">
+                            • Endorsed/nominated by home universities<br>
+                            • Undergraduate students
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Language Requirement</div>
+                        <div class="info-value">Must know basic English</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Program Offerings</h2>
+                <div class="highlight-box">
+                    <h3>Bachelor of Science in Information Technology (BSIT)</h3>
+                    <div class="tracks">
+                        <div class="track">
+                            <div class="track-icon">🗄️</div>
+                            <h4>Database Systems Track</h4>
+                        </div>
+                        <div class="track">
+                            <div class="track-icon">🌐</div>
+                            <h4>Network Systems Track</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Required Documents</h2>
+                <ul class="requirements-list">
+                    <li>Letter of Recommendation from Home University (English)</li>
+                    <li>Certificate of Enrollment</li>
+                    <li>Study Plan / Statement of Purpose (indicating units/courses)</li>
+                    <li>Photocopy of Passport</li>
+                    <li>One (1) ID Photo (3.5 cm × 4.5 cm, white background)</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <div class="highlight-box">
+                    <h3>✨ Exchange Program Benefits</h3>
+                    <ul class="benefit-list">
+                        <li>Free Tuition and Other Miscellaneous Fees</li>
+                        <li>Free Accommodation at University Dormitory</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Course Offerings</h2>
+                
+                <div class="course-category">
+                    <h3>General Education Courses</h3>
+                    <p style="font-size: 14px; color: #666; margin-bottom: 15px;">Available during First and Second Semesters</p>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Course Code</th>
+                                    <th>Descriptive Title</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>GEC101</td><td>Understanding the Self</td></tr>
+                                <tr><td>GEC102</td><td>Purposive Communication</td></tr>
+                                <tr><td>GEC103</td><td>The Contemporary World</td></tr>
+                                <tr><td>GEC104</td><td>Mathematics in the Modern World</td></tr>
+                                <tr><td>GEC105</td><td>Readings in Philippine History</td></tr>
+                                <tr><td>GEC106</td><td>Art Appreciation</td></tr>
+                                <tr><td>GEC107</td><td>Ethics</td></tr>
+                                <tr><td>GEC108</td><td>Science, Technology and Society</td></tr>
+                                <tr><td>GEC109</td><td>Life and Works of Rizal</td></tr>
+                                <tr><td>FPE101</td><td>Fundamentals of Peace Education</td></tr>
+                                <tr><td>HIS003</td><td>History of Filipino Muslims and Indigenous Peoples of MINSUPALA</td></tr>
+                                <tr><td>FIL101</td><td>Wika at Kultura sa Mapayapang Lipunan</td></tr>
+                                <tr><td>FIL102</td><td>Ekokritisismo at Pagpapahalaga sa Kalikasan</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="course-category">
+                    <h3>Core Information Technology Courses</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Course Code</th>
+                                    <th>Descriptive Title</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>CCC100</td><td>Fundamentals of Computing</td></tr>
+                                <tr><td>CCC101</td><td>Computer Programming 1</td></tr>
+                                <tr><td>CCC102</td><td>Computer Programming 2</td></tr>
+                                <tr><td>CCC121</td><td>Data Structures and Algorithms</td></tr>
+                                <tr><td>CCC151</td><td>Information Management</td></tr>
+                                <tr><td>CCC181</td><td>Application Development and Emerging Technologies</td></tr>
+                                <tr><td>ITE131</td><td>Computer Architecture and Operating Systems</td></tr>
+                                <tr><td>ITE132</td><td>Fundamentals of Computer Networks</td></tr>
+                                <tr><td>ITE125</td><td>Introduction to Human Computer Interaction</td></tr>
+                                <tr><td>ITE153</td><td>Introduction to Artificial Intelligence and Expert Systems</td></tr>
+                                <tr><td>ITE182</td><td>Systems Integration, Administration and Maintenance</td></tr>
+                                <tr><td>ITE183</td><td>Web Systems and Technologies</td></tr>
+                                <tr><td>ITE184</td><td>Social, Legal and Professional Issues in Computing</td></tr>
+                                <tr><td>ITE185</td><td>Information Assurance and Security</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="course-category">
+                    <h3>Capstone, Research, and Practicum</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Course Code</th>
+                                    <th>Descriptive Title</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>ITE191</td><td>Capstone 1</td></tr>
+                                <tr><td>ITE192</td><td>Capstone 2</td></tr>
+                                <tr><td>ITE198</td><td>Methods of Research</td></tr>
+                                <tr><td>ITE199</td><td>Thesis</td></tr>
+                                <tr><td>ITE197</td><td>On-the-Job Training</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="course-category">
+                    <h3>Technical Electives - Database Systems Track</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Course Code</th>
+                                    <th>Descriptive Title</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>ITD100</td><td>Data Warehousing and Data Mining</td></tr>
+                                <tr><td>ITD101</td><td>Distributed Databases</td></tr>
+                                <tr><td>ITD102</td><td>R Programming Language</td></tr>
+                                <tr><td>ITD103</td><td>Modern Query Languages</td></tr>
+                                <tr><td>ITD104</td><td>Database Security, Administration and Management</td></tr>
+                                <tr><td>ITD105</td><td>Big Data Analytics</td></tr>
+                                <tr><td>ITD110</td><td>NoSQL Databases</td></tr>
+                                <tr><td>ITD111</td><td>Business Intelligence</td></tr>
+                                <tr><td>ITD112</td><td>Data Visualization Techniques</td></tr>
+                                <tr><td>ITD114</td><td>Software Quality Assurance and Metrics</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="course-category">
+                    <h3>Technical Electives - Network Systems Track</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Course Code</th>
+                                    <th>Descriptive Title</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>ITN100</td><td>Network Systems Programming</td></tr>
+                                <tr><td>ITN101</td><td>Switching and Routing</td></tr>
+                                <tr><td>ITN102</td><td>Network Security</td></tr>
+                                <tr><td>ITN103</td><td>Network Management</td></tr>
+                                <tr><td>ITN104</td><td>Enterprise Networking</td></tr>
+                                <tr><td>ITN105</td><td>Wireless and Mobile Computing</td></tr>
+                                <tr><td>ITN108</td><td>Introduction to Cryptography</td></tr>
+                                <tr><td>ITN110</td><td>Introduction to Computer Forensics</td></tr>
+                                <tr><td>ITN111</td><td>Information Security</td></tr>
+                                <tr><td>ITN113</td><td>Computer Network Protocols</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-content">
+                <h3 style="font-family: 'Syne', sans-serif; font-size: 24px; margin-bottom: 15px;">Contact Information</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span>A. Bonifacio Avenue, Tibanga, Iligan City</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <span>College Dean / International Affairs Coordinator</span>
+                    </div>
+                </div>
+                <p style="margin-top: 30px; font-size: 14px; opacity: 0.8;">For more information, please contact the College of Computer Studies</p>
+            </div>
+        </div>
+    </div>
+
+    <a href="MSU-IIT_Exchange_Program_Flyer.pdf" download class="download-button">
+        <span class="download-icon">📥</span>
+        <span>Download PDF</span>
+    </a>
+</body>
+</html>
